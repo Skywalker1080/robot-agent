@@ -1,0 +1,2 @@
+# Dependencies are managed with uv and backend/pyproject.toml.
+# Run: uv sync --project backend

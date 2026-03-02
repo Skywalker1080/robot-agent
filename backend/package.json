@@ -1,0 +1,11 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "uv run --project . uvicorn main:app --reload --host 0.0.0.0 --port 8000",
+    "build": "echo \"No build step for backend\"",
+    "lint": "echo \"No lint step for backend\"",
+    "typecheck": "echo \"No typecheck step for backend\""
+  }
+}

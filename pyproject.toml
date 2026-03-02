@@ -1,0 +1,13 @@
+[project]
+name = "robot-agent"
+version = "0.1.0"
+description = "Monorepo for Robot Agent (Next.js frontend + FastAPI backend)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["backend"]

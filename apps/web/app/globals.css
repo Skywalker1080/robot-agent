@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Space+Grotesk:wght@300;400;500;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --primary: #c3603c;
+  --background-dark: #1e1614;
+  --background-light: #f8f6f6;
+  --accent-cloudy: #b1ada1;
+}
+
+body {
+  @apply antialiased;
+  font-family: "JetBrains Mono", "Space Grotesk", monospace;
+}
+
+.glass-panel {
+  background: rgba(46, 35, 30, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(195, 96, 60, 0.2);
+}
+
+.glow-border {
+  box-shadow: 0 0 15px rgba(195, 96, 60, 0.15);
+}
+
+.scanline {
+  background-image: linear-gradient(to bottom, transparent 50%, rgba(195, 96, 60, 0.05) 51%);
+  background-size: 100% 4px;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+.bg-primary {
+  background-color: var(--primary);
+}
+
+.border-primary {
+  border-color: var(--primary);
+}
+
+.text-accent-cloudy {
+  color: var(--accent-cloudy);
+}
+
+.bg-background-dark {
+  background-color: var(--background-dark);
+}

@@ -1,0 +1,45 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.pytest_cache/
+
+# Virtual environments
+.venv
+venv/
+ENV/
+env/
+
+# Node / Turborepo / Next.js
+node_modules/
+.turbo/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+.npm/
+
+# Local MCP config (contains secrets)
+.mcp.toml
+
+# Environment variables (sensitive)
+.env
+.env.local
+.env.*.local
+
+# Local log files
+*.log
+.dev.log
+.dev.err.log
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db

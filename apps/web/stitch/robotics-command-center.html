@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Robotics AI Agent Command Center</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&amp;family=Space+Grotesk:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#c3603c",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#1e1614",
+                        "accent-cloudy": "#B1ADA1",
+                    },
+                    fontFamily: {
+                        "display": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: rgba(46, 35, 30, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(195, 96, 60, 0.2);
+        }
+        .glow-border {
+            box-shadow: 0 0 15px rgba(195, 96, 60, 0.15);
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(195, 96, 60, 0.05) 51%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen overflow-hidden font-display">
+<div class="relative h-screen w-full flex flex-col scanline">
+<header class="flex items-center justify-between px-8 py-4 border-b border-primary/20 glass-panel z-10">
+<div class="flex items-center gap-4">
+<div class="text-primary">
+<span class="material-symbols-outlined text-3xl">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="text-lg font-bold tracking-tighter uppercase">Manipulator-X1</h1>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[10px] text-accent-cloudy uppercase tracking-widest">Neural Link Active</span>
+</div>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors" href="#">Telemetry</a>
+<a class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors" href="#">Kinematics</a>
+<a class="text-xs font-medium uppercase tracking-widest text-primary" href="#">Command</a>
+<a class="text-xs font-medium uppercase tracking-widest hover:text-primary transition-colors" href="#">Logs</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-end mr-4 hidden lg:block">
+<span class="text-[10px] text-accent-cloudy uppercase">System Latency</span>
+<span class="text-xs font-bold text-primary">12ms</span>
+</div>
+<button class="p-2 rounded-lg bg-primary/10 border border-primary/30 text-primary hover:bg-primary/20">
+<span class="material-symbols-outlined">settings_input_component</span>
+</button>
+<div class="size-10 rounded-full border-2 border-primary/50 p-0.5">
+<div class="w-full h-full rounded-full bg-cover bg-center" data-alt="User avatar with technical overlay" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCJDee0N39jrVOar-iRhjUhD4PPYtlnzILB70gaTX5onnq3ca5JkDSnihETOnJWvZy80lFKIPKyJ_QNRNJ0d4cqTftFOCsZtS4EvZ_IZdHSEdWuhbV-2KJ8GfM3Nu1G66alXJqX0fZk78M3llQ2b214G1fYL7w0SUVHF95_OWXDHyDKzf0e_wpdJs2z0HMgBcjDf2ZzCq7Uyt0oMbsvzPBPXLsTZBRroJc44gs5mrO-nDQ0NDkd87Z5PQjJuhDHOp293KCl6p3glH4')"></div>
+</div>
+</div>
+</header>
+<main class="flex-1 relative flex flex-col items-center justify-center p-6">
+<div class="absolute top-8 right-8 w-80 aspect-video glass-panel rounded-xl overflow-hidden border border-primary/30 glow-border z-20">
+<div class="absolute top-2 left-2 flex items-center gap-2 bg-black/40 px-2 py-0.5 rounded text-[10px] uppercase tracking-tighter">
+<span class="size-1.5 rounded-full bg-red-500 animate-pulse"></span>
+                    Live Feed: Manipulator POV
+                </div>
+<div class="absolute bottom-2 right-2 text-[10px] text-white/50">
+                    ISO 400 | 60FPS
+                </div>
+<div class="w-full h-full bg-slate-900 bg-cover bg-center" data-alt="First person view from a robotic manipulator arm showing a workspace" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD1LW03UJ_cl7arH9luNVA9U_qrXMviwL2nHenQjwr68UKFMJUscf8O4PejW7z1ooNasPQFnx0ut66QGtV8GIicHdKC4oHuVOasUl6ACaKNom7ftS-didqULSAbhWCkq627qGot0iK8AKn5vmE7Yuh60vznKe0c9OdeCPMOmqe_64CPJ4qiEeEyBs0Cq0y73kLXMKdbIIXsKb1GI_WtNDijiRlMiH2pqcZTmpboxAfmN9rjCvC-42RXrVQfMkFUD4dcTDHzCWUgXLo')">
+<div class="w-full h-full opacity-30 pointer-events-none" style="background: repeating-linear-gradient(0deg, transparent, transparent 1px, rgba(195, 96, 60, 0.1) 2px);"></div>
+</div>
+</div>
+<div class="absolute top-8 left-8 flex flex-col gap-4 z-20">
+<div class="glass-panel p-4 rounded-xl border-l-4 border-l-primary w-48">
+<div class="text-[10px] text-accent-cloudy uppercase mb-1">Battery</div>
+<div class="text-xl font-bold tracking-tighter">88%</div>
+<div class="w-full bg-primary/10 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[88%]"></div>
+</div>
+</div>
+<div class="glass-panel p-4 rounded-xl border-l-4 border-l-accent-cloudy w-48">
+<div class="text-[10px] text-accent-cloudy uppercase mb-1">Core Temp</div>
+<div class="text-xl font-bold tracking-tighter">42°C</div>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center space-y-12 w-full max-w-4xl">
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/20 blur-[100px] rounded-full group-hover:bg-primary/30 transition-all"></div>
+<div class="relative size-64 md:size-80 flex items-center justify-center">
+<div class="absolute inset-0 border-2 border-dashed border-primary/30 rounded-full animate-[spin_20s_linear_infinite]"></div>
+<div class="absolute inset-8 border border-primary/20 rounded-full animate-[spin_15s_linear_infinite_reverse]"></div>
+<div class="relative z-10 flex flex-col items-center">
+<div class="size-48 md:size-56 glass-panel rounded-full flex items-center justify-center border-2 border-primary/50 shadow-[0_0_30px_rgba(195,96,60,0.3)]">
+<span class="material-symbols-outlined text-7xl text-primary md:text-8xl animate-pulse">psychology</span>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center z-10">
+<h2 class="text-2xl font-bold tracking-widest uppercase mb-2">Agent Active</h2>
+<div class="flex items-center justify-center gap-1">
+<div class="size-1 bg-primary"></div>
+<p class="text-primary text-sm font-medium uppercase tracking-tighter">Awaiting instruction sequence...</p>
+<div class="size-1 bg-primary"></div>
+</div>
+</div>
+<div class="w-full max-w-3xl glass-panel rounded-2xl p-2 border border-primary/40 glow-border">
+<div class="flex items-end gap-2 bg-background-dark/40 rounded-xl p-4">
+<button class="p-3 text-accent-cloudy hover:text-primary transition-colors">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+<div class="flex-1 flex flex-col">
+<textarea class="bg-transparent border-none focus:ring-0 text-slate-100 placeholder:text-accent-cloudy/50 resize-none py-2 px-0 text-lg" placeholder="Initialize command sequence..." rows="1"></textarea>
+</div>
+<div class="flex items-center gap-3 pb-1">
+<button class="p-2 text-accent-cloudy hover:text-primary transition-colors">
+<span class="material-symbols-outlined">image</span>
+</button>
+<button class="p-2 text-accent-cloudy hover:text-primary transition-colors">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-primary hover:bg-primary/80 text-white px-6 py-2 rounded-lg font-bold uppercase tracking-widest text-xs flex items-center gap-2 transition-all shadow-lg shadow-primary/20">
+<span>Execute</span>
+<span class="material-symbols-outlined text-sm">terminal</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="absolute bottom-8 left-8 right-8 flex justify-between items-end pointer-events-none">
+<div class="flex flex-col gap-1 text-[10px] text-accent-cloudy/60 uppercase tracking-[0.2em]">
+<div>X: 124.55</div>
+<div>Y: -82.10</div>
+<div>Z: 442.01</div>
+<div>R: 12.00</div>
+</div>
+<div class="flex gap-4">
+<div class="glass-panel px-4 py-2 rounded border border-primary/20 flex items-center gap-3">
+<div class="size-2 rounded-full bg-green-500 shadow-[0_0_5px_rgba(34,197,94,0.5)]"></div>
+<span class="text-[10px] uppercase tracking-widest text-accent-cloudy">Subsystems Nominal</span>
+</div>
+<div class="glass-panel px-4 py-2 rounded border border-primary/20 flex items-center gap-3">
+<span class="text-[10px] uppercase tracking-widest text-accent-cloudy font-bold">Safety Override: <span class="text-primary">Off</span></span>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
